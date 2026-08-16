@@ -5,11 +5,15 @@
   "type": "module",
   "main": "briefing.js",
   "scripts": {
-    "start": "node briefing.js"
+    "start": "node briefing.js",
+    "check-links": "node link-checker.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.39.0",
+    "cheerio": "^1.0.0",
     "dotenv": "^16.4.5",
-    "nodemailer": "^6.9.13"
+    "nodemailer": "^6.9.13",
+    "p-limit": "^5.0.0",
+    "tldts": "^6.1.44"
   }
 }

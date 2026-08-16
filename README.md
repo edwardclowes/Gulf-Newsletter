@@ -88,3 +88,29 @@ Trigger a test any time from the **Actions** tab → **Daily Gulf Briefing** →
 ## Cost
 
 Roughly six web-search API calls per run, about £0.05–0.15 per day depending on result length — approximately £2–4/month. GitHub Actions is free for this usage level.
+
+---
+
+## Link checker
+
+`link-checker.js` is a standalone tool for auditing hyperlinks in a newsletter draft (plain text or Markdown) before it goes out. It's not wired into the daily pipeline — feed it a file manually whenever you want a link audit.
+
+```
+node link-checker.js path/to/newsletter.txt
+```
+
+or
+
+```
+npm run check-links -- path/to/newsletter.txt
+```
+
+For each link it runs three checks and only prints the ones worth a look — it's tuned to over-flag rather than miss something:
+
+1. **Reachability** — is the URL live, or broken/timed-out/blocked?
+2. **Source match** — if the text names an outlet (e.g. "(Reuters)"), does the link's domain actually match?
+3. **Content match** — using the Anthropic API, does the linked page's title/content plausibly match the surrounding headline? Skipped automatically if `ANTHROPIC_API_KEY` isn't set (uses the same env var as the briefing itself).
+
+It also flags internal/placeholder links (`localhost`, `example.com`), links to a homepage instead of a specific article, and the same URL reused across two different stories.
+
+Output is a flagged list only, each with a one-line reason — everything not printed passed all checks. Nothing is auto-fixed; it's meant for manual review before sending.
